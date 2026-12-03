@@ -22,3 +22,27 @@ Thumbs.db
 
 # IDE temporary files
 *.tmp
+
+
+# macOS files
+.DS_Store
+
+# Compiled Java files
+*.class
+Backend/build/
+Backend/target/
+
+# Eclipse workspace files
+.metadata/
+
+# Sensitive configuration files
+Email.properties
+db.properties
+.env
+.env.*
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp

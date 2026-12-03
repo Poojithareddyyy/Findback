@@ -61,7 +61,7 @@ async function loadAdminItems() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/AdminItemsServlet",
+            `${API_BASE_URL}/AdminItemsServlet`,
             {
                 method: "GET",
                 headers: {
@@ -157,7 +157,7 @@ async function verifyItem(itemId, button) {
         formData.append("itemId", itemId);
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/VerifyItemServlet",
+            `${API_BASE_URL}/VerifyItemServlet`,
             {
                 method: "POST",
                 headers: {
@@ -199,7 +199,7 @@ async function loadPendingClaims() {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/FindBack/AdminClaimsServlet",
+            `${API_BASE_URL}/AdminClaimsServlet`,
             {
                 method: "GET",
                 headers: {
@@ -288,7 +288,7 @@ async function updateClaimStatus(claimId, status) {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/FindBack/UpdateClaimServlet",
+            `${API_BASE_URL}/UpdateClaimServlet`,
             {
                 method: "POST",
                 headers: {
@@ -327,7 +327,7 @@ async function confirmPhysicalHandover(claimId, button) {
     button.disabled = true;
     button.textContent = "Processing...";
     try {
-        const response = await fetch("http://localhost:8080/FindBack/HandoverServlet", {
+        const response = await fetch(`${API_BASE_URL}/HandoverServlet`, {
             method: "POST",
             headers: {
                 "Authorization": "Bearer " + sessionStorage.getItem("findbackToken"),
@@ -362,7 +362,7 @@ async function loadCompletedReturns() {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/FindBack/AdminReturnsServlet",
+            `${API_BASE_URL}/AdminReturnsServlet`,
             {
                 method: "GET",
                 headers: {
@@ -421,7 +421,7 @@ async function loadAdminDashboard() {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/FindBack/AdminDashboardServlet",
+            `${API_BASE_URL}/AdminDashboardServlet`,
             {
                 method: "GET",
                 headers: {
@@ -458,7 +458,7 @@ async function loadAdminAnalytics() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/AdminDashboardServlet",
+            `${API_BASE_URL}/AdminDashboardServlet`,
             {
                 method: "GET",
                 headers: {
@@ -499,7 +499,7 @@ async function loadAdminRecentActivity() {
 
         // Load actual item reports
         const itemResponse = await fetch(
-            "http://localhost:8080/FindBack/AdminItemsServlet",
+            `${API_BASE_URL}/AdminItemsServlet`,
             {
                 headers: {
                     "Authorization": "Bearer " + token
@@ -535,7 +535,7 @@ async function loadAdminRecentActivity() {
 
         // Load actual claims
         const claimResponse = await fetch(
-            "http://localhost:8080/FindBack/AdminClaimsServlet",
+            `${API_BASE_URL}/AdminClaimsServlet`,
             {
                 headers: {
                     "Authorization": "Bearer " + token

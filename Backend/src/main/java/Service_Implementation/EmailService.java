@@ -1,6 +1,6 @@
+
 package Service_Implementation;
 
-import java.io.InputStream;
 import java.util.Date;
 import java.util.Properties;
 
@@ -14,41 +14,51 @@ public class EmailService {
     public static void sendLoginAcknowledgment(User user) {
 
         try {
-            Properties config = new Properties();
 
-            InputStream input = EmailService.class
-                    .getClassLoader()
-                    .getResourceAsStream("Email.properties");
+            String username = System.getenv("MAIL_USERNAME");
+            String password = System.getenv("MAIL_PASSWORD");
 
-            if (input == null) {
-                System.out.println("Email.properties not found!");
+            if (username == null || username.isBlank() ||
+                password == null || password.isBlank()) {
+
+                System.out.println("Email credentials not configured.");
                 return;
             }
 
-            config.load(input);
-            input.close();
-
-            String username = config.getProperty("mail.username");
-            String password = config.getProperty("mail.password");
-            System.out.println("Email username loaded: " + username);
-            System.out.println("App password length: " + password.length());
+            // Skip emails for fictional demo accounts
+            if (user.getEmail().endsWith(".example")) {
+                return;
+            }
 
             Properties props = new Properties();
+
             props.put("mail.smtp.host", "smtp.gmail.com");
             props.put("mail.smtp.port", "587");
             props.put("mail.smtp.auth", "true");
             props.put("mail.smtp.starttls.enable", "true");
+            props.put("mail.smtp.starttls.required", "true");
+
+            props.put("mail.smtp.connectiontimeout", "5000");
+            props.put("mail.smtp.timeout", "5000");
+            props.put("mail.smtp.writetimeout", "5000");
 
             Session session = Session.getInstance(props,
                 new Authenticator() {
-                    protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(username, password);
+
+                    @Override
+                    protected PasswordAuthentication
+                            getPasswordAuthentication() {
+
+                        return new PasswordAuthentication(
+                            username, password
+                        );
                     }
                 });
 
             Message message = new MimeMessage(session);
 
             message.setFrom(new InternetAddress(username));
+
             message.setRecipients(
                 Message.RecipientType.TO,
                 InternetAddress.parse(user.getEmail())
@@ -71,7 +81,10 @@ public class EmailService {
             System.out.println("Login acknowledgment email sent!");
 
         } catch (Exception e) {
-            System.out.println("Email could not be sent: " + e.getMessage());
+
+            System.out.println(
+                "Email could not be sent: " + e.getMessage()
+            );
         }
     }
 }

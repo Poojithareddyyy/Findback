@@ -33,7 +33,7 @@ async function submitItemReport(form, itemType, messageId) {
         const token = sessionStorage.getItem("findbackToken");
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/ItemServlet",
+            `${API_BASE_URL}/ItemServlet`,
             {
                 method: "POST",
                 headers: {
@@ -100,7 +100,7 @@ async function findMatchingItems(itemName, category, location, itemDate) {
         });
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/MatchingServlet?" + params,
+            `${API_BASE_URL}/MatchingServlet?` + params,
             {
                 method: "GET",
                 headers: {
@@ -356,7 +356,7 @@ if (claimButton) {
 
         try {
             const response = await fetch(
-                "http://localhost:8080/FindBack/ClaimServlet",
+                `${API_BASE_URL}/ClaimServlet`,
                 {
                     method: "POST",
                     headers: {
@@ -472,7 +472,7 @@ async function loadFoundItems() {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/SearchItemsServlet",
+            `${API_BASE_URL}/SearchItemsServlet`,
             {
                 method: "GET",
                 headers: {
@@ -678,7 +678,7 @@ async function loadMyActivity() {
 
     try {
         const response = await fetch(
-            "http://localhost:8080/FindBack/MyActivityServlet",
+            `${API_BASE_URL}/MyActivityServlet`,
             {
                 method: "GET",
                 headers: {

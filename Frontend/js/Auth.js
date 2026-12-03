@@ -211,7 +211,7 @@ async function registerOrganization() {
         formData.append("adminPassword", form["adminPassword"].value);
         formData.append("confirmPassword", form["confirmPassword"].value);
 
-        const response = await fetch("http://localhost:8080/FindBack/OrganizationRegisterServlet", {
+        const response = await fetch(`${API_BASE_URL}/OrganizationRegisterServlet`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded"
@@ -272,7 +272,7 @@ async function registerMember() {
         formData.append("confirmPassword", form["confirmPassword"].value);
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/MemberRegisterServlet",
+            `${API_BASE_URL}/MemberRegisterServlet`,
             {
                 method: "POST",
                 headers: {
@@ -374,7 +374,7 @@ async function loginUser() {
         formData.append("password", form["password"].value);
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/LoginServlet",
+            `${API_BASE_URL}/LoginServlet`,
             {
                 method: "POST",
                 headers: {

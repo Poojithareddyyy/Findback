@@ -18,7 +18,7 @@ async function protectPage(requiredRole) {
     try {
 
         const response = await fetch(
-            "http://localhost:8080/FindBack/SessionServlet",
+            `${API_BASE_URL}/SessionServlet`,
             {
                 method: "GET",
                 headers: {
@@ -89,7 +89,7 @@ async function logoutUser() {
         if (token) {
 
             await fetch(
-                "http://localhost:8080/FindBack/LogoutServlet",
+                `${API_BASE_URL}/LogoutServlet`,
                 {
                     method: "POST",
                     headers: {

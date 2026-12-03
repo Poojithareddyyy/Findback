@@ -224,6 +224,7 @@
     </div>
 
 
+    <script src="js/config.js"></script>
     <script src="js/Common.js"></script>
     <script>protectPage("MEMBER");</script>
     <script>
@@ -247,7 +248,7 @@ const userName = storedName && storedName !== "undefined"
 async function loadDashboardStats() {
     try {
         const response = await fetch(
-            "http://localhost:8080/FindBack/MyActivityServlet",
+            `${API_BASE_URL}/MyActivityServlet`,
             {
                 method: "GET",
                 headers: {
